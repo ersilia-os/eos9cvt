@@ -1,0 +1,63 @@
+{
+  "eos_id": "eos9cvt",
+  "slug": "permeability-efflux-mtl",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "confidential",
+  "caveat": "The training data is internal AstraZeneca data and was never published. The public CycPeptMPDB and NMMPDB sets in the paper were only used to test the model.",
+  "licence_note": "No data is stored, so no licence is recorded. The Apache-2.0 licence on Zenodo covers the weights, not the data.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "caco2_er",
+      "status": "confidential",
+      "reason_code": "confidential",
+      "reason": "Internal AstraZeneca measurements, collected up to 5 May 2024. The paper says that they are proprietary and not publicly available.",
+      "label_type": "continuous",
+      "label_rule": "log10 of the efflux ratio in Caco-2 cells, Papp (b-a) / Papp (a-b), no unit",
+      "dataset_url": "https://doi.org/10.1021/acsomega.5c04861",
+      "evidence": "Paper (doi 10.1021/acsomega.5c04861): Internal Data Collection, the assay sections, Standardisation and Outlier Removal, and the data availability statement. The shipped model.pt is the authors' file on Zenodo (record 16948542, md5 6772137b).",
+      "confidence": "high",
+      "note": "The cleaned dataset in the paper has 12,482 values for this output, one mean value per compound. Measured without inhibitors, pH 7.4 on both sides. Base 10 comes from Ersilia's column descriptions and fits known drugs; the paper only says logarithmic scale. One network was trained on the four outputs together, on 22,907 molecules, most of them with one or two values. Values outside the measurable range were kept without the < or > sign. The released model is a new training with Chemprop 2.1.0; the paper does not say if it used all rows."
+    },
+    {
+      "name": "caco2_papp",
+      "status": "confidential",
+      "reason_code": "confidential",
+      "reason": "Internal AstraZeneca measurements, collected up to 5 May 2024. The paper says that they are proprietary and not publicly available.",
+      "label_type": "continuous",
+      "label_rule": "log10 of the apparent permeability in Caco-2 cells, Papp in 10^-6 cm/s",
+      "dataset_url": "https://doi.org/10.1021/acsomega.5c04861",
+      "evidence": "Paper (doi 10.1021/acsomega.5c04861): Internal Data Collection, the assay sections, Standardisation and Outlier Removal, and the data availability statement. The shipped model.pt is the authors' file on Zenodo (record 16948542, md5 6772137b).",
+      "confidence": "high",
+      "note": "The cleaned dataset in the paper has 13,855 values for this output, one mean value per compound. Intrinsic permeability, apical to basolateral: the efflux transporters P-gp, BCRP and MRP1 were inhibited, pH 6.5 and 7.4."
+    },
+    {
+      "name": "mdck_er",
+      "status": "confidential",
+      "reason_code": "confidential",
+      "reason": "Internal AstraZeneca measurements, collected up to 5 May 2024. The paper says that they are proprietary and not publicly available.",
+      "label_type": "continuous",
+      "label_rule": "log10 of the efflux ratio in MDCK-MDR1 cells, Papp (b-a) / Papp (a-b), no unit",
+      "dataset_url": "https://doi.org/10.1021/acsomega.5c04861",
+      "evidence": "Paper (doi 10.1021/acsomega.5c04861): Internal Data Collection, the assay sections, Standardisation and Outlier Removal, and the data availability statement. The shipped model.pt is the authors' file on Zenodo (record 16948542, md5 6772137b).",
+      "confidence": "high",
+      "note": "The cleaned dataset in the paper has 4,801 values for this output, one mean value per compound. The cells carry human MDR1, so the ratio is about P-gp."
+    },
+    {
+      "name": "nih_mdck_er",
+      "status": "confidential",
+      "reason_code": "confidential",
+      "reason": "Internal AstraZeneca measurements, collected up to 5 May 2024. The paper says that they are proprietary and not publicly available.",
+      "label_type": "continuous",
+      "label_rule": "log10 of the efflux ratio in NIH MDCK-MDR1 cells, Papp (b-a) / Papp (a-b), no unit",
+      "dataset_url": "https://doi.org/10.1021/acsomega.5c04861",
+      "evidence": "Paper (doi 10.1021/acsomega.5c04861): Internal Data Collection, the assay sections, Standardisation and Outlier Removal, and the data availability statement. The shipped model.pt is the authors' file on Zenodo (record 16948542, md5 6772137b).",
+      "confidence": "high",
+      "note": "The cleaned dataset in the paper has 3,081 values for this output, one mean value per compound. The cells carry human MDR1, so the ratio is about P-gp."
+    }
+  ]
+}
